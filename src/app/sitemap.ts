@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { team } from "@/lib/team";
 import { artists, events, posts } from "@/lib/sample-data";
 
 const SITE_URL = "https://popsyadonis.com";
@@ -24,6 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/the-mix-room"), lastModified: new Date("2026-11-13T00:00:00.000Z"), changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/contact"), lastModified: LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/vendors"), lastModified: new Date(), changeFrequency: "weekly", priority: 0.75 },
+    { url: absoluteUrl("/team"), lastModified: new Date("2026-12-10T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.6 },
+    ...team.map((member) => ({
+      url: absoluteUrl(`/team/${member.slug}`),
+      lastModified: new Date("2026-12-10T00:00:00.000Z"),
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+    })),
   ];
 
   const vendorRoutes: MetadataRoute.Sitemap = (
