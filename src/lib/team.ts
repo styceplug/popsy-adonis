@@ -8,10 +8,12 @@ export type TeamMember = {
   photo: string;
   // The photo is a logo rather than a portrait, so show it whole instead of cropping.
   photoIsLogo?: boolean;
+  // Old profile addresses that should still open this profile (e.g. QR codes already printed).
+  aliases?: string[];
 };
 
 const members: Array<Omit<TeamMember, "slug" | "photo">> = [
-  { name: "Omolewa Bright Emmanuel", role: "Founder & Chief Executive Officer", photoIsLogo: true },
+  { name: "Popsy Adonis", role: "Founder & Chief Executive Officer", photoIsLogo: true, aliases: ["omolewa-bright-emmanuel"] },
   { name: "Oladapo Oyindamola Hasifat", role: "Welfare Director" },
   { name: "Okwuolise Chioma Praise", role: "Ticketing & Access Coordinator" },
   { name: "Ese Sylvester Osasunme", role: "Committee Member" },
@@ -48,6 +50,11 @@ export const team: TeamMember[] = members.map((member) => {
 
 export function getTeamMember(slug: string) {
   return team.find((member) => member.slug === slug);
+}
+
+/** A member whose old address this is, so the page can redirect to the current one. */
+export function getTeamMemberByAlias(slug: string) {
+  return team.find((member) => member.aliases?.includes(slug));
 }
 
 /** What a team member's QR code opens. */

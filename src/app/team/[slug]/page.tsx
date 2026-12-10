@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import QRCode from "qrcode";
 import { ArrowLeft, BadgeCheck, Download } from "lucide-react";
 import { openGraphFor } from "@/lib/seo";
-import { getTeamMember, team, teamProfileUrl } from "@/lib/team";
+import { getTeamMember, getTeamMemberByAlias, team, teamProfileUrl } from "@/lib/team";
 
 export function generateStaticParams() {
-  return team.map((member) => ({ slug: member.slug }));
+  return team.flatMap((member) => [member.slug, ...(member.aliases ?? [])].map((slug) => ({ slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!member) return { title: "Team member not found | Popsy Adonis" };
 
   const title = `${member.name}, ${member.role} | Popsy Adonis`;
-  const description = `${member.name} is ${member.role} on the Popsy Adonis event staff.`;
+  const description = `${member.name}, ${member.role} at Popsy Adonis.`;
   return {
     title,
     description,
@@ -33,7 +33,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function TeamMemberPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const member = getTeamMember(slug);
-  if (!member) notFound();
+  if (!member) {
+    const renamed = getTeamMemberByAlias(slug);
+    if (renamed) permanentRedirect(`/team/${renamed.slug}`);
+    notFound();
+  }
 
   const profileUrl = teamProfileUrl(member.slug);
   const qrSvg = await QRCode.toString(profileUrl, { type: "svg", errorCorrectionLevel: "M", margin: 1, width: 240 });
@@ -65,8 +69,8 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
             <h1 className="display-title mt-5 text-5xl md:text-7xl">{member.name}</h1>
             <p className="mt-4 text-xl font-black text-gold">{member.role}</p>
             <p className="mt-5 max-w-xl text-base leading-7 text-paper/64">
-              {member.name} is part of the Popsy Adonis event staff. If you scanned this from a staff badge, the person
-              wearing it should match this photo.
+              {member.role}, Popsy Adonis event staff.
+              {member.photoIsLogo ? null : " If you scanned this from a staff badge, the person wearing it should match this photo."}
             </p>
 
             <div className="mt-8 inline-flex flex-col items-start gap-4 rounded-ui border border-white/10 bg-white/[0.035] p-5">
