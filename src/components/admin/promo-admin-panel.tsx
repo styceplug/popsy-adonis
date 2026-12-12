@@ -434,7 +434,7 @@ export function PromoAdminPanel({
 
       <section className="overflow-x-auto rounded-ui border border-white/10">
         <div className="min-w-190">
-          <div className="grid grid-cols-[1fr_.8fr_.7fr_.6fr_.6fr_auto] gap-4 border-b border-white/10 bg-white/5 px-4 py-3 text-xs font-black uppercase text-paper/45">
+          <div className="hidden md:grid md:grid-cols-[1fr_.8fr_.7fr_.6fr_.6fr_auto] gap-4 border-b border-white/10 bg-white/5 px-4 py-3 text-xs font-black uppercase text-paper/45">
             <p>Promo</p>
             <p>Tier</p>
             <p>Price</p>
@@ -448,7 +448,7 @@ export function PromoAdminPanel({
               return (
                 <div
                   key={promo.id}
-                  className="grid grid-cols-[1fr_.8fr_.7fr_.6fr_.6fr_auto] gap-4 px-4 py-4 text-sm"
+                  className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1fr_.8fr_.7fr_.6fr_.6fr_auto] gap-4 px-4 py-4 text-sm"
                 >
                   <span>
                     <span className="block font-black text-paper">{promo.name}</span>

@@ -42,7 +42,7 @@ export default async function AdminTicketsPage({
     return (
       <div>
         <p className="text-xs font-black uppercase text-gold">At the gate</p>
-        <h2 className="mt-2 font-display text-5xl font-black">Tickets</h2>
+        <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Tickets</h2>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <p className="max-w-2xl text-sm leading-6 text-paper/58">
             Which event&apos;s tickets do you want to see?
@@ -141,7 +141,7 @@ export default async function AdminTicketsPage({
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">At the gate</p>
-      <h2 className="mt-2 font-display text-5xl font-black">{selectedEvent ? selectedEvent.title : "All events"}</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">{selectedEvent ? selectedEvent.title : "All events"}</h2>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <p className="max-w-2xl text-sm leading-6 text-paper/58">
           Look up any ticket by name, email, phone, QR code, or payment reference.
@@ -190,7 +190,7 @@ export default async function AdminTicketsPage({
       </div>
 
       <div className="mt-4 overflow-hidden rounded-ui border border-white/10">
-        <div className="grid grid-cols-[1.1fr_.9fr_.8fr_.8fr] gap-4 border-b border-white/10 bg-white/5 px-4 py-3 text-xs font-black uppercase text-paper/45">
+        <div className="hidden md:grid md:grid-cols-[1.1fr_.9fr_.8fr_.8fr] gap-4 border-b border-white/10 bg-white/5 px-4 py-3 text-xs font-black uppercase text-paper/45">
           <p>Attendee</p>
           <p>Event</p>
           <p>Status</p>
@@ -200,7 +200,7 @@ export default async function AdminTicketsPage({
           {tickets.map((ticket) => {
             const isPaid = ticket.order.status === "PAID" || ticket.order.transaction?.status === "SUCCESS";
             return (
-              <div key={ticket.id} className="grid grid-cols-[1.1fr_.9fr_.8fr_.8fr] gap-4 px-4 py-4 text-sm">
+              <div key={ticket.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1.1fr_.9fr_.8fr_.8fr] gap-4 px-4 py-4 text-sm">
                 <div>
                   <p className="font-black text-paper">{ticket.attendeeName ?? "Guest"}</p>
                   <p className="mt-1 text-xs text-paper/45">{ticket.attendeeEmail ?? ticket.order.email}</p>

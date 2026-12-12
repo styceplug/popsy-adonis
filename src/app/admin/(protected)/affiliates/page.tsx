@@ -104,7 +104,7 @@ export default async function AdminAffiliatesPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">People</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Affiliates</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Affiliates</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         People who sell tickets through their own links. Commission comes out of Adonis ticket revenue and is paid from the
         Paystack balance when an affiliate withdraws.
@@ -148,8 +148,8 @@ export default async function AdminAffiliatesPage() {
         ) : null}
       </div>
       <div className="mt-4 overflow-x-auto rounded-ui border border-white/10">
-        <div className="min-w-[900px]">
-          <div className="grid grid-cols-[1.3fr_.7fr_.8fr_.8fr_1fr_.7fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
+        <div className="md:min-w-[900px]">
+          <div className="hidden md:grid md:grid-cols-[1.3fr_.7fr_.8fr_.8fr_1fr_.7fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
             <p>Affiliate</p>
             <p>Sales</p>
             <p>Earned</p>
@@ -164,7 +164,7 @@ export default async function AdminAffiliatesPage() {
               const earnedKobo = earned?.amountKobo ?? 0;
 
               return (
-                <div key={affiliate.id} className="grid grid-cols-[1.3fr_.7fr_.8fr_.8fr_1fr_.7fr] gap-4 px-4 py-4 text-sm">
+                <div key={affiliate.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1.3fr_.7fr_.8fr_.8fr_1fr_.7fr] gap-4 px-4 py-4 text-sm">
                   <div className="min-w-0">
                     <p className="font-black text-paper">{affiliate.fullName}</p>
                     <p className="mt-1 break-all text-xs text-paper/45">{affiliate.email}</p>
@@ -216,8 +216,8 @@ export default async function AdminAffiliatesPage() {
 
       <h3 className="mt-10 font-display text-2xl font-black">Recent affiliate sales</h3>
       <div className="mt-4 overflow-x-auto rounded-ui border border-white/10">
-        <div className="min-w-[820px]">
-          <div className="grid grid-cols-[1fr_1fr_1.1fr_.4fr_.7fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
+        <div className="md:min-w-[820px]">
+          <div className="hidden md:grid md:grid-cols-[1fr_1fr_1.1fr_.4fr_.7fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
             <p>Affiliate</p>
             <p>Event</p>
             <p>Buyer</p>
@@ -226,7 +226,7 @@ export default async function AdminAffiliatesPage() {
           </div>
           <div className="divide-y divide-white/10">
             {recentSales.map((sale) => (
-              <div key={sale.id} className="grid grid-cols-[1fr_1fr_1.1fr_.4fr_.7fr] gap-4 px-4 py-3 text-sm">
+              <div key={sale.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1fr_1fr_1.1fr_.4fr_.7fr] gap-4 px-4 py-3 text-sm">
                 <div>
                   <p className="font-black text-paper">{sale.affiliate.fullName}</p>
                   <p className="mt-1 font-mono text-xs text-paper/45">{sale.affiliate.code}</p>
@@ -262,8 +262,8 @@ export default async function AdminAffiliatesPage() {
         </p>
       ) : null}
       <div className="mt-4 overflow-x-auto rounded-ui border border-white/10">
-        <div className="min-w-[820px]">
-          <div className="grid grid-cols-[1fr_.6fr_1.2fr_1fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
+        <div className="md:min-w-[820px]">
+          <div className="hidden md:grid md:grid-cols-[1fr_.6fr_1.2fr_1fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
             <p>Affiliate</p>
             <p>Amount</p>
             <p>Sent to</p>
@@ -271,7 +271,7 @@ export default async function AdminAffiliatesPage() {
           </div>
           <div className="divide-y divide-white/10">
             {withdrawals.map((withdrawal) => (
-              <div key={withdrawal.id} className="grid grid-cols-[1fr_.6fr_1.2fr_1fr] gap-4 px-4 py-3 text-sm">
+              <div key={withdrawal.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1fr_.6fr_1.2fr_1fr] gap-4 px-4 py-3 text-sm">
                 <div className="min-w-0">
                   <p className="font-black text-paper">{withdrawal.affiliate.fullName}</p>
                   <p className="mt-1 break-all text-xs text-paper/45">{withdrawal.affiliate.email}</p>

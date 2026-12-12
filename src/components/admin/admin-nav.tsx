@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -16,6 +17,8 @@ import {
   Ticket,
   Store,
   Users,
+  Menu,
+  X,
 } from "lucide-react";
 
 type NavItem = {
@@ -74,31 +77,59 @@ export function AdminNav() {
     return href === activeHref;
   }
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const currentItem = navGroups.flatMap((group) => group.items).find((item) => item.href === activeHref);
+  const CurrentIcon = currentItem?.icon;
+
   return (
     <div>
-      <nav className="flex gap-2 overflow-x-auto pb-2 lg:hidden" aria-label="Admin sections">
-        {navGroups
-          .flatMap((group) => group.items)
-          .map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`focus-ring inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition ${
-                  active
-                    ? "border-gold bg-gold text-ink"
-                    : "border-white/12 text-paper/68 hover:border-paper hover:text-paper"
-                }`}
-              >
-                <Icon size={15} />
-                {item.label}
-              </Link>
-            );
-          })}
-      </nav>
+      {/* Phones and tablets: one button showing the current section, opening a grouped menu. */}
+      <div className="lg:hidden">
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((value) => !value)}
+          aria-expanded={isMenuOpen}
+          className="focus-ring flex w-full items-center justify-between gap-3 rounded-ui border border-white/12 bg-white/[0.035] px-4 py-3 text-left"
+        >
+          <span className="inline-flex items-center gap-3 text-sm font-black text-paper">
+            {CurrentIcon ? <CurrentIcon size={17} className="text-gold" /> : null}
+            {currentItem?.label ?? "Menu"}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-paper/55">
+            {isMenuOpen ? "Close" : "All sections"}
+            {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
+          </span>
+        </button>
+        {isMenuOpen ? (
+          <nav className="mt-2 rounded-ui border border-white/10 bg-ink p-3" aria-label="Admin sections">
+            {navGroups.map((group) => (
+              <div key={group.label} className="mb-3 last:mb-0">
+                <p className="px-1 pb-1.5 text-[11px] font-black uppercase tracking-wide text-paper/38">{group.label}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`focus-ring inline-flex items-center gap-2 rounded-ui border px-3 py-2.5 text-sm font-bold transition ${
+                          active ? "border-gold bg-gold text-ink" : "border-white/10 text-paper/72 hover:border-paper hover:text-paper"
+                        }`}
+                      >
+                        <Icon size={15} className="shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </nav>
+        ) : null}
+      </div>
 
       <nav
         className="hidden h-fit rounded-ui border border-white/10 bg-white/[0.035] p-3 lg:sticky lg:top-6 lg:block"

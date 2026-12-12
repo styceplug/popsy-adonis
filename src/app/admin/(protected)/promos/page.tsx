@@ -34,7 +34,7 @@ export default async function AdminPromosPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">Selling</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Promos</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Promos</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         Run limited-time ticket deals and make quick price changes to tickets that are already on sale.
       </p>

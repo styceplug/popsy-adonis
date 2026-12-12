@@ -115,7 +115,7 @@ export default async function AdminLogsPage({
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">People</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Activity log</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Activity log</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         Every admin action is recorded here with the staff name and time.
       </p>
@@ -126,7 +126,7 @@ export default async function AdminLogsPage({
             <p className="text-xs font-black uppercase text-gold">Summary</p>
             <h3 className="mt-2 font-display text-3xl font-black text-paper">{summary.headline}</h3>
           </div>
-          <div className="grid min-w-72 grid-cols-3 gap-2">
+          <div className="grid w-full grid-cols-3 gap-2 sm:w-auto sm:min-w-72">
             {summary.stats.map((stat) => (
               <div key={stat.label} className="rounded-ui border border-white/10 bg-ink/55 p-3">
                 <p className="font-display text-2xl font-black">{stat.value}</p>

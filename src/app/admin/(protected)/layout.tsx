@@ -16,11 +16,11 @@ export default async function AdminProtectedLayout({ children }: { children: Rea
           }
         `}
       </style>
-      <div className="section-shell py-6">
+      <div className="section-shell py-4 sm:py-6">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
             <p className="text-xs font-black uppercase text-gold">Popsy Adonis Admin</p>
-            <h1 className="mt-1 font-display text-3xl font-black">Control room</h1>
+            <h1 className="mt-1 font-display text-2xl font-black sm:text-3xl">Control room</h1>
           </div>
           <div className="flex items-center gap-3">
             <p className="rounded-ui border border-white/10 px-3 py-2 text-sm text-paper/68">

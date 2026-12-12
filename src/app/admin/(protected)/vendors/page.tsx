@@ -17,7 +17,7 @@ export default async function AdminVendorsPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">People</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Approved vendors</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Approved vendors</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         Businesses we recommend. Each one gets a profile on the public Vendors page with their contact details and a
         portfolio of photos and videos.

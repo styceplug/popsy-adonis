@@ -24,7 +24,7 @@ export default async function AdminIssueTicketPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">At the gate</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Issue a ticket</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Issue a ticket</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         Took cash or a transfer outside the website? Issue the ticket here and it is emailed straight to the buyer with a
         scannable QR code, exactly like an online purchase.

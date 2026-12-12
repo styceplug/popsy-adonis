@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">Overview</p>
-      <h2 className="mt-2 font-display text-5xl font-black">Dashboard</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Dashboard</h2>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {stats.map((stat) => (

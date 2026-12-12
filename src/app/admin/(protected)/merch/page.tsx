@@ -36,7 +36,7 @@ export default async function AdminMerchPage() {
   return (
     <div>
       <p className="text-xs font-black uppercase text-gold">Selling</p>
-      <h2 className="mt-2 font-display text-5xl font-black">PA FLUX store</h2>
+      <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">PA FLUX store</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         Manage merch products, prices, and stock, and update order status.
       </p>
@@ -69,8 +69,8 @@ export default async function AdminMerchPage() {
           receipt email.
         </p>
         <div className="mt-4 overflow-x-auto rounded-ui border border-white/10">
-          <div className="min-w-[860px]">
-            <div className="grid grid-cols-[1fr_1.1fr_.7fr_1.1fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
+          <div className="md:min-w-[860px]">
+            <div className="hidden md:grid md:grid-cols-[1fr_1.1fr_.7fr_1.1fr] gap-4 border-b border-white/10 bg-white/[0.05] px-4 py-3 text-xs font-black uppercase text-paper/45">
               <p>Buyer</p>
               <p>Items</p>
               <p>Payment</p>
@@ -82,7 +82,7 @@ export default async function AdminMerchPage() {
                 const merchItems = order.items.filter((item) => item.itemType === "product");
                 const status = getMerchStatusOption(order.merchStatus ?? (isPaid ? "CONFIRMED" : null));
                 return (
-                  <div key={order.id} className="grid grid-cols-[1fr_1.1fr_.7fr_1.1fr] gap-4 px-4 py-4 text-sm">
+                  <div key={order.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1fr_1.1fr_.7fr_1.1fr] gap-4 px-4 py-4 text-sm">
                     <div className="min-w-0">
                       <p className="break-all font-black text-paper">{order.email}</p>
                       <p className="mt-1 text-xs text-paper/45">{order.phone || "No phone number"}</p>
