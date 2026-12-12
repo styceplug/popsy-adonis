@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createAdminAuditLog } from "@/lib/admin-audit";
-import { createAdminSessionToken, isValidAdminLogin, setAdminSessionCookie } from "@/lib/admin-auth";
+import { createAdminSessionToken, isAdminLoginConfigured, isValidAdminLogin, setAdminSessionCookie } from "@/lib/admin-auth";
 
 const loginSchema = z.object({
   name: z.string().min(2),
@@ -17,6 +17,11 @@ export async function POST(request: NextRequest) {
   }
 
   const name = parsed.data.name.trim();
+
+  if (!isAdminLoginConfigured()) {
+    console.error("Admin login refused: ADMIN_ACCESS_PASSWORD is not set in .env");
+    return NextResponse.json({ message: "Admin login is not set up on the server." }, { status: 503 });
+  }
 
   if (!isValidAdminLogin(name, parsed.data.password)) {
     return NextResponse.json({ message: "Invalid admin password." }, { status: 401 });

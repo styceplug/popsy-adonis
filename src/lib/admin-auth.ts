@@ -11,12 +11,19 @@ export type AdminSession = {
 export const adminCookieName = "popsy-admin-session";
 const sessionMaxAgeSeconds = 60 * 60 * 12;
 
+// No built-in fallbacks: a default written in the code would work for anyone who reads it.
 function getAdminPassword() {
-  return process.env.ADMIN_ACCESS_PASSWORD ?? "Popsysummerparty";
+  return process.env.ADMIN_ACCESS_PASSWORD?.trim() || null;
+}
+
+export function isAdminLoginConfigured() {
+  return getAdminPassword() !== null;
 }
 
 function getAdminSessionSecret() {
-  return process.env.ADMIN_SESSION_SECRET ?? process.env.PAYSTACK_SECRET_KEY ?? "popsy-adonis-local-admin-secret";
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim() || process.env.PAYSTACK_SECRET_KEY?.trim();
+  if (!secret) throw new Error("ADMIN_SESSION_SECRET is not configured.");
+  return secret;
 }
 
 function base64UrlEncode(value: string) {
@@ -66,7 +73,12 @@ export function verifyAdminSessionToken(token?: string) {
 }
 
 export function isValidAdminLogin(name: string, password: string) {
-  return name.trim().length >= 2 && password === getAdminPassword();
+  const expected = getAdminPassword();
+  if (!expected || name.trim().length < 2) return false;
+
+  const given = crypto.createHash("sha256").update(password).digest();
+  const wanted = crypto.createHash("sha256").update(expected).digest();
+  return crypto.timingSafeEqual(given, wanted);
 }
 
 export async function getAdminSession() {
