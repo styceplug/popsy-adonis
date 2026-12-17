@@ -15,6 +15,7 @@ import {
   PenLine,
   ScrollText,
   Ticket,
+  ChartNoAxesColumn,
   Store,
   Users,
   Menu,
@@ -56,6 +57,7 @@ const navGroups: Array<{ label: string; items: NavItem[] }> = [
     label: "People",
     items: [
       { label: "Affiliates", href: "/admin/affiliates", icon: Users, hint: "Ticket sellers, sales, and payouts" },
+      { label: "Affiliate sales", href: "/admin/affiliates/sales", icon: ChartNoAxesColumn, hint: "Sales by affiliate, event, and date" },
       { label: "Vendors", href: "/admin/vendors", icon: Store, hint: "Approved vendors and portfolios" },
       { label: "Subscribers", href: "/admin/subscribers", icon: Mail, hint: "Email the waitlist" },
       { label: "Activity log", href: "/admin/logs", icon: ScrollText, hint: "Who did what, and when" },

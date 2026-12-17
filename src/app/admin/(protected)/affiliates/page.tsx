@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   AffiliateStatusButton,
   CommissionRateForm,
@@ -105,6 +106,12 @@ export default async function AdminAffiliatesPage() {
     <div>
       <p className="text-xs font-black uppercase text-gold">People</p>
       <h2 className="mt-2 font-display text-4xl font-black md:text-5xl">Affiliates</h2>
+      <Link
+        href="/admin/affiliates/sales"
+        className="focus-ring mt-4 inline-flex h-10 items-center rounded-ui bg-gold px-4 text-sm font-black text-ink hover:bg-paper"
+      >
+        Open affiliate sales report
+      </Link>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-paper/58">
         People who sell tickets through their own links. Commission comes out of Adonis ticket revenue and is paid from the
         Paystack balance when an affiliate withdraws.
@@ -166,7 +173,12 @@ export default async function AdminAffiliatesPage() {
               return (
                 <div key={affiliate.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1.3fr_.7fr_.8fr_.8fr_1fr_.7fr] gap-4 px-4 py-4 text-sm">
                   <div className="min-w-0">
-                    <p className="font-black text-paper">{affiliate.fullName}</p>
+                    <Link href={`/admin/affiliates/${affiliate.id}`} className="font-black text-paper underline decoration-white/20 underline-offset-4 hover:text-gold">
+                      {affiliate.fullName}
+                    </Link>
+                    <Link href={`/admin/affiliates/${affiliate.id}`} className="mt-1 block text-xs font-black text-gold hover:text-paper">
+                      View full report →
+                    </Link>
                     <p className="mt-1 break-all text-xs text-paper/45">{affiliate.email}</p>
                     <p className="mt-1 text-xs text-paper/45">{affiliate.phone ?? "No phone"}</p>
                     <p className="mt-1 font-mono text-xs text-paper/62">{affiliate.code}</p>
@@ -228,7 +240,7 @@ export default async function AdminAffiliatesPage() {
             {recentSales.map((sale) => (
               <div key={sale.id} className="grid grid-cols-2 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1 md:grid-cols-[1fr_1fr_1.1fr_.4fr_.7fr] gap-4 px-4 py-3 text-sm">
                 <div>
-                  <p className="font-black text-paper">{sale.affiliate.fullName}</p>
+                  <Link href={`/admin/affiliates/${sale.affiliateId}`} className="font-black text-paper hover:text-gold">{sale.affiliate.fullName}</Link>
                   <p className="mt-1 font-mono text-xs text-paper/45">{sale.affiliate.code}</p>
                 </div>
                 <div>
