@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeftRight, CalendarDays, PenLine, Search, Ticket } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, Download, Mail, PenLine, Search, Ticket } from "lucide-react";
 import { ResendTicketButton } from "@/components/admin/resend-ticket-button";
 import { prisma } from "@/lib/prisma";
 
@@ -137,6 +137,9 @@ export default async function AdminTicketsPage({
     take: 150,
   });
   const checkedInShown = tickets.filter((ticket) => ticket.checkedInAt).length;
+  const exportQuery = new URLSearchParams({ event: eventParam, status, ...(query ? { q: query } : {}) });
+  const emailsExportUrl = `/api/admin/tickets/export?${exportQuery}&format=emails`;
+  const fullExportUrl = `/api/admin/tickets/export?${exportQuery}&format=full`;
 
   return (
     <div>
@@ -187,6 +190,22 @@ export default async function AdminTicketsPage({
         <p className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-black uppercase text-gold">
           {checkedInShown} checked in
         </p>
+        <span className="flex flex-wrap gap-2 md:ml-auto">
+          <a
+            href={emailsExportUrl}
+            className="focus-ring inline-flex h-8 items-center gap-2 rounded-ui bg-gold px-3 text-xs font-black text-ink transition hover:bg-paper"
+          >
+            <Mail size={13} />
+            Export emails
+          </a>
+          <a
+            href={fullExportUrl}
+            className="focus-ring inline-flex h-8 items-center gap-2 rounded-ui border border-white/12 px-3 text-xs font-black text-paper/72 transition hover:border-paper hover:text-paper"
+          >
+            <Download size={13} />
+            Export all details
+          </a>
+        </span>
       </div>
 
       <div className="mt-4 overflow-hidden rounded-ui border border-white/10">
