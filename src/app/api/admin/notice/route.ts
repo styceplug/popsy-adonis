@@ -7,8 +7,8 @@ import { SITE_NOTICE_ID } from "@/lib/site-notice";
 
 const noticeSchema = z.object({
   enabled: z.boolean(),
-  title: z.string().trim().max(120),
-  message: z.string().trim().max(1500),
+  title: z.string().trim().max(200),
+  message: z.string().trim().max(10000),
   linkLabel: z.string().trim().max(60).optional().nullable(),
   linkUrl: z.string().trim().max(500).optional().nullable(),
   // Show it again to people who already closed it, even if the text did not change.

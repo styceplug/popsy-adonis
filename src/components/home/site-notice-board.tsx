@@ -40,17 +40,18 @@ export function SiteNoticeBoard({
       onClick={dismiss}
     >
       <div
-        className="relative w-full max-w-md rounded-ui border border-gold/40 bg-[#101010] p-6 shadow-2xl"
+        className="relative flex max-h-[88vh] w-full max-w-lg flex-col rounded-ui border border-gold/40 bg-[#101010] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={dismiss}
           aria-label="Close notice"
-          className="focus-ring absolute right-3 top-3 grid size-9 place-items-center rounded-full text-paper/60 transition hover:bg-white/10 hover:text-paper"
+          className="focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full text-paper/60 transition hover:bg-white/10 hover:text-paper"
         >
           <X size={18} />
         </button>
+        <div className="overflow-y-auto overscroll-contain p-6 pb-4">
         <p className="inline-flex items-center gap-2 text-xs font-black uppercase text-gold">
           <Megaphone size={14} />
           Notice
@@ -63,7 +64,8 @@ export function SiteNoticeBoard({
         {message ? (
           <p className="mt-3 whitespace-pre-line text-sm leading-6 text-paper/72">{message}</p>
         ) : null}
-        <div className="mt-6 flex flex-wrap gap-3">
+        </div>
+        <div className="flex flex-wrap gap-3 border-t border-white/10 p-4 px-6">
           {linkUrl && linkLabel ? (
             isExternal ? (
               <a

@@ -72,17 +72,18 @@ export function SiteNoticeForm({ notice }: { notice: Notice }) {
 
       <label className="grid gap-1.5 text-xs font-black uppercase text-paper/50">
         Title
-        <input value={form.title} onChange={(e) => update("title", e.target.value)} maxLength={120} className={inputClass} placeholder="Change in venue" />
+        <input value={form.title} onChange={(e) => update("title", e.target.value)} maxLength={200} className={inputClass} placeholder="Change in venue" />
       </label>
       <label className="grid gap-1.5 text-xs font-black uppercase text-paper/50">
         Message
         <textarea
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
-          maxLength={1500}
-          className="min-h-32 w-full rounded-ui border border-white/10 bg-ink p-3 text-sm normal-case leading-6 text-paper"
+          maxLength={10000}
+          className="min-h-64 w-full rounded-ui border border-white/10 bg-ink p-3 text-sm normal-case leading-6 text-paper"
           placeholder="What do you want people to know?"
         />
+        <span className="text-right text-[11px] font-bold normal-case text-paper/35">{form.message.length.toLocaleString()} / 10,000</span>
       </label>
       <div className="grid gap-4 md:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-black uppercase text-paper/50">
