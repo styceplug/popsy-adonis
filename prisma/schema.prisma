@@ -543,3 +543,16 @@ model VendorMedia {
 
   @@index([vendorId, sortOrder])
 }
+
+// Homepage notification board. A single row (id "homepage") edited from /admin/notice.
+// version goes up whenever the text changes, so people who dismissed the old one see the new one.
+model SiteNotice {
+  id        String   @id @default("homepage")
+  enabled   Boolean  @default(false)
+  title     String   @default("")
+  message   String   @default("")
+  linkLabel String?
+  linkUrl   String?
+  version   Int      @default(1)
+  updatedAt DateTime @updatedAt
+}

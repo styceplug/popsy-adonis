@@ -18,6 +18,7 @@ import {
   ChartNoAxesColumn,
   Store,
   Users,
+  Megaphone,
   Menu,
   X,
 } from "lucide-react";
@@ -60,6 +61,7 @@ const navGroups: Array<{ label: string; items: NavItem[] }> = [
       { label: "Affiliate sales", href: "/admin/affiliates/sales", icon: ChartNoAxesColumn, hint: "Sales by affiliate, event, and date" },
       { label: "Vendors", href: "/admin/vendors", icon: Store, hint: "Approved vendors and portfolios" },
       { label: "Subscribers", href: "/admin/subscribers", icon: Mail, hint: "Email the waitlist" },
+      { label: "Notice board", href: "/admin/notice", icon: Megaphone, hint: "Homepage pop-up announcement" },
       { label: "Activity log", href: "/admin/logs", icon: ScrollText, hint: "Who did what, and when" },
     ],
   },
